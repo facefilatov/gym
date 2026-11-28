@@ -32,8 +32,7 @@
 
     /* ── Header ── */
     .header {
-      padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 16px;
-      border-bottom: 1px solid var(--border);
+      padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 14px;
     }
     .header-eyebrow {
       font-size: 10px;
@@ -53,9 +52,50 @@
       margin-top: 3px;
     }
 
+    /* ── Queue banner ── */
+    .queue {
+      margin: 0 14px 14px;
+      padding: 12px 14px;
+      background: var(--card);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .queue-left { cursor: pointer; }
+    .queue-label {
+      font-size: 9.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .queue-next {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-top: 2px;
+    }
+    .queue-right {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--muted2);
+      line-height: 1.5;
+    }
+    .queue-undo {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: #444;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
     /* ── Tabs ── */
     .tabs {
       display: flex;
+      border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -64,7 +104,8 @@
     }
     .tab {
       flex: 1;
-      padding: 11px 4px;
+      position: relative;
+      padding: 11px 2px;
       background: none;
       border: none;
       border-bottom: 2px solid transparent;
@@ -80,8 +121,15 @@
       gap: 2px;
       transition: color 0.15s, border-color 0.15s;
     }
-    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
     .tab-sub { font-size: 8.5px; font-weight: 400; letter-spacing: 0.3px; }
+    .tab-dot {
+      position: absolute;
+      top: 8px;
+      right: 14%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
 
     /* ── Content ── */
     .content {
@@ -92,8 +140,16 @@
       font-size: 10px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--accent);
       margin-bottom: 14px;
+    }
+    .intro {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--card2);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted2);
+      line-height: 1.6;
     }
 
     /* ── Exercise cards ── */
@@ -105,7 +161,6 @@
       padding: 13px 14px;
       border-left: 3px solid var(--border);
     }
-    .ex-card.changed { border-left-color: var(--accent); }
 
     .ex-top {
       display: flex;
@@ -119,6 +174,18 @@
       color: #f0f0f0;
       line-height: 1.3;
       flex: 1;
+    }
+    .ex-opt {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #222;
+      color: var(--muted2);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      vertical-align: 1px;
     }
     .ex-sets {
       font-size: 14px;
@@ -137,7 +204,6 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .weight-pill {
       display: flex;
       align-items: center;
@@ -157,7 +223,6 @@
       font-variant-numeric: tabular-nums;
     }
     .weight-pill-icon { font-size: 11px; }
-
     .weight-prev {
       font-size: 11px;
       color: var(--muted);
@@ -167,7 +232,6 @@
     }
     .weight-up { color: #4ade80; font-size: 11px; }
 
-    /* Edit mode */
     .weight-edit-row {
       margin-top: 10px;
       display: flex;
@@ -180,28 +244,56 @@
       border-radius: 7px;
       padding: 6px 10px;
       color: #fff;
-      font-size: 13px;
-      width: 140px;
+      font-size: 16px;
+      width: 150px;
       outline: none;
       font-family: inherit;
     }
     .weight-ok {
       border: none;
       border-radius: 7px;
-      padding: 6px 12px;
-      background: var(--accent);
+      padding: 7px 13px;
       color: #000;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Note */
     .ex-note {
-      margin-top: 7px;
+      margin-top: 8px;
       font-size: 11px;
-      color: var(--accent);
       line-height: 1.45;
+    }
+    .ex-alt {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #262626;
+      font-size: 11.5px;
+      color: var(--muted2);
+      line-height: 1.5;
+    }
+
+    /* ── Done button ── */
+    .done-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid;
+      background: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .done-btn.done {
+      color: #000;
+    }
+    .done-hint {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 10.5px;
+      color: #3a3a3a;
     }
 
     /* ── Legend ── */
@@ -225,21 +317,47 @@
       line-height: 1.9;
     }
     .green { color: #4ade80; }
+
+    /* ── Backup ── */
+    .backup {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--card2);
+      border-radius: 10px;
+    }
+    .backup-row { display: flex; gap: 8px; margin-top: 8px; }
+    .backup-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid #2a2a2a;
+      background: #1a1a1a;
+      color: var(--muted2);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .backup-btn:active { background: #222; }
+    .backup-note { font-size: 10.5px; color: #3a3a3a; line-height: 1.5; margin-top: 8px; }
   </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="header-eyebrow">Kirk · Jun 2026</div>
+  <div class="header-eyebrow">Kirk</div>
   <div class="header-title">Training Program 🏋️</div>
-  <div class="header-desc">3-Day PPL · Lean Muscle Focus</div>
+  <div class="header-desc">PPL по очереди · Lean Muscle Focus</div>
 </div>
 
+<div class="queue" id="queue"></div>
 <div class="tabs" id="tabs"></div>
 <div class="content" id="content"></div>
 
 <script>
-const KEY = 'kirk_gym_v3';
+const KEY = 'kirk_gym_v3';        // weights (same key as before, nothing is lost)
+const LOG_KEY = 'kirk_gym_log_v1'; // completed sessions
+const MAIN = ['push', 'pull', 'legs'];
 
 const DAYS = [
   {
@@ -247,13 +365,13 @@ const DAYS = [
     subtitle: 'Chest · Shoulders · Triceps',
     accent: '#60a5fa',
     exercises: [
-      { id: 'p1', name: 'Incline Dumbbell Press',        sets: '4', reps: '6–10',   dw: '35→40 lb' },
-      { id: 'p2', name: 'Shoulder Press',                sets: '3', reps: '8–10',   dw: '67.5',    changed: true, note: '↑ moved up — shoulders before chest machines' },
-      { id: 'p3', name: 'Lateral Raises',                sets: '3', reps: '15–20',  dw: '77.5 cable / 30 DB', changed: true, note: '↑ follows shoulder press while fresh' },
-      { id: 'p4', name: 'Seated Machine Chest Press',   sets: '3', reps: '10–12',  dw: '120' },
-      { id: 'p5', name: 'Pec Deck',                      sets: '3', reps: '12–15',  dw: '127.5' },
-      { id: 'p6', name: 'Rope Tricep Pushdowns',         sets: '3', reps: '12–15',  dw: '35' },
-      { id: 'p7', name: 'Overhead Tricep Extensions',    sets: '2', reps: '12–15',  dw: '22.5' },
+      { id: 'p1', name: 'Incline Dumbbell Press',      sets: '4', reps: '6–10',  dw: '35→40 lb' },
+      { id: 'p2', name: 'Shoulder Press',              sets: '3', reps: '8–10',  dw: '67.5', changed: true, note: '↑ поднято выше: дельты до жимов на грудь' },
+      { id: 'p3', name: 'Lateral Raises',              sets: '3', reps: '15–20', dw: '77.5 cable / 30 DB', changed: true, note: '↑ сразу после жима, пока дельты свежие' },
+      { id: 'p4', name: 'Seated Machine Chest Press',  sets: '3', reps: '10–12', dw: '120' },
+      { id: 'p5', name: 'Pec Deck',                    sets: '3', reps: '12–15', dw: '127.5' },
+      { id: 'p6', name: 'Rope Tricep Pushdowns',       sets: '3', reps: '12–15', dw: '35' },
+      { id: 'p7', name: 'Overhead Tricep Extensions',  sets: '2', reps: '12–15', dw: '22.5' },
     ]
   },
   {
@@ -263,8 +381,8 @@ const DAYS = [
     exercises: [
       { id: 'u1', name: 'Weighted Pull-ups / Lat Pulldown', sets: '4', reps: '8–10',  dw: 'BW+ / 130 lb' },
       { id: 'u2', name: 'Seated Row / Cable Row',           sets: '3', reps: '10–12', dw: '140 / 45' },
-      { id: 'u3', name: 'Face Pulls',                       sets: '3', reps: '15–20', dw: 'light', changed: true, note: '↺ replaces shrugs — rear delts + shoulder health' },
-      { id: 'u4', name: 'Rear Delt / Bent-Over DB Rows',   sets: '3', reps: '10–12', dw: '82.5 / 40 DB' },
+      { id: 'u3', name: 'Face Pulls',                       sets: '3', reps: '15–20', dw: 'light', changed: true, note: '↺ вместо шрагов: задние дельты и здоровье плеч' },
+      { id: 'u4', name: 'Rear Delt / Bent-Over DB Rows',    sets: '3', reps: '10–12', dw: '82.5 / 40 DB' },
       { id: 'u5', name: 'Incline Dumbbell Curls',           sets: '3', reps: '10–12', dw: '67.5' },
       { id: 'u6', name: 'Cable Hammer Curls',               sets: '2', reps: '12–15', dw: '45' },
     ]
@@ -274,54 +392,132 @@ const DAYS = [
     subtitle: 'Quads · Glutes · Hamstrings · Core',
     accent: '#f472b6',
     exercises: [
-      { id: 'l1', name: 'Barbell Squats',           sets: '4', reps: '6–10',   dw: '60 + 10/side' },
-      { id: 'l2', name: 'Leg Press',                sets: '3', reps: '10–12',  dw: '45×4 + 35/side' },
-      { id: 'l3', name: 'Glute Machine',            sets: '3', reps: '10–12',  dw: '45 + 25' },
-      { id: 'l4', name: 'Leg Curl Machine',         sets: '3', reps: '12–15',  dw: '135' },
-      { id: 'l5', name: 'Standing Calf Raises',     sets: '3', reps: '15–20',  dw: '100' },
-      { id: 'l6', name: 'Weighted Cable Crunches',  sets: '3', reps: '15',     dw: '135' },
-      { id: 'l7', name: 'Side Plank Holds',         sets: '3', reps: '40 sec', dw: '—', note: '→ ab wheel rollouts if available' },
+      { id: 'l1', name: 'Barbell Squats',          sets: '4', reps: '6–10',   dw: '60 + 10/side' },
+      { id: 'l2', name: 'Leg Press',               sets: '3', reps: '10–12',  dw: '45×4 + 35/side' },
+      { id: 'l3', name: 'Glute Machine',           sets: '3', reps: '10–12',  dw: '45 + 25' },
+      { id: 'l4', name: 'Leg Curl Machine',        sets: '3', reps: '12–15',  dw: '135' },
+      { id: 'l5', name: 'Standing Calf Raises',    sets: '3', reps: '15–20',  dw: '100' },
+      { id: 'l6', name: 'Weighted Cable Crunches', sets: '3', reps: '15',     dw: '135' },
+      { id: 'l7', name: 'Side Plank Holds',        sets: '3', reps: '40 sec', dw: '–', note: '→ по возможности заменить на ab wheel' },
     ]
+  },
+  {
+    id: 'hotel', label: 'ROAD', title: 'HOTEL',
+    subtitle: 'Приоритеты: плечи · спина · верх груди · пресс',
+    accent: '#fbbf24',
+    intro: 'Короткая сессия на 30–40 минут для поездок. Не заменяет очередь Push / Pull / Legs, а добавляет вторую частоту на плечи и широчайшие. Гантели в отелях обычно лёгкие (до 40–50 lb), поэтому прогрессия идёт через темп: 3 секунды вниз, пауза внизу, остановка за 1–2 повтора до отказа. Минимум, если совсем нет времени: подтягивания или тяга, махи в стороны, подъёмы ног.',
+    exercises: [
+      { id: 'h1', name: 'Pull-ups', sets: '4', reps: '6–12', dw: 'BW',
+        alt: '↳ Нет турника: One-Arm DB Row с упором на скамью, 4 × 10–12 на сторону. Тяни локоть к бедру, на верху пауза 1 сек.' },
+      { id: 'h2', name: 'DB Shoulder Press (сидя или стоя)', sets: '3', reps: '8–12', dw: '–',
+        alt: '↳ Гантели лёгкие: жми по одной руке или добавь пауза 2 сек внизу.' },
+      { id: 'h3', name: 'DB Lateral Raises', sets: '4', reps: '15–20', dw: '–', changed: true,
+        note: 'Главное упражнение для V-taper. 2 секунды вниз, не раскачивайся.' },
+      { id: 'h4', name: 'Incline DB Press', sets: '3', reps: '8–12', dw: '–',
+        alt: '↳ Нет наклонной скамьи: отжимания с ногами на скамье, 3 × до 1–2 в запасе. Или жим гантелей лёжа с углом локтей 45°.' },
+      { id: 'h5', name: 'Bent-Over Rear Delt Fly', sets: '3', reps: '15–20', dw: '–',
+        alt: '↳ Можно сидя на краю скамьи, корпус наклонён вперёд.' },
+      { id: 'h6', name: 'Hanging Leg Raises', sets: '3', reps: '10–15', dw: 'BW',
+        alt: '↳ Нет турника: Reverse Crunch на полу, 3 × 15, таз отрывай от пола.' },
+      { id: 'h7', name: 'DB Crunch (гантель на груди)', sets: '3', reps: '12–15', dw: '–' },
+      { id: 'h8', name: 'Bulgarian Split Squat с гантелями', sets: '3', reps: '8–12 / нога', dw: '–', optional: true,
+        note: 'Добавляй, если в этой поездке не было полноценного дня ног.' },
+    ],
+    footer: 'Кардио по желанию: беговая дорожка в горку шагом или лёгкий бег, 20 минут, пульс 113–132.'
   }
 ];
 
-let activeDay = DAYS[0].id;
+let activeDay = null;
 let editingId = null;
 
-function load() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+/* ── Storage ── */
+function loadJSON(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch { return fallback; }
 }
-function save(data) {
-  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+function saveJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
 }
+let store = loadJSON(KEY, {});
+let log = loadJSON(LOG_KEY, []);
 
-let store = load();
-
-function getW(exId, dw) {
-  return store[exId] || { cur: dw, prev: null };
-}
-
+function getW(exId, dw) { return store[exId] || { cur: dw, prev: null }; }
 function setW(exId, newVal, dw) {
   const w = getW(exId, dw);
   if (!newVal.trim() || newVal.trim() === w.cur) return;
   store[exId] = { cur: newVal.trim(), prev: w.cur };
-  save(store);
+  saveJSON(KEY, store);
+}
+
+/* ── Queue logic ── */
+function lastMain() {
+  for (let i = log.length - 1; i >= 0; i--) if (MAIN.includes(log[i].d)) return log[i];
+  return null;
+}
+function nextDay() {
+  const l = lastMain();
+  if (!l) return MAIN[0];
+  return MAIN[(MAIN.indexOf(l.d) + 1) % MAIN.length];
+}
+function dayById(id) { return DAYS.find(d => d.id === id); }
+
+function dayDiff(ts) {
+  const a = new Date(ts); a.setHours(0, 0, 0, 0);
+  const b = new Date();   b.setHours(0, 0, 0, 0);
+  return Math.round((b - a) / 864e5);
+}
+function ruDays(n) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'день';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'дня';
+  return 'дней';
+}
+function agoText(ts) {
+  const n = dayDiff(ts);
+  if (n <= 0) return 'сегодня';
+  if (n === 1) return 'вчера';
+  return n + ' ' + ruDays(n) + ' назад';
+}
+function doneToday(dayId) {
+  for (let i = log.length - 1; i >= 0; i--) {
+    if (log[i].d === dayId && dayDiff(log[i].t) === 0) return i;
+  }
+  return -1;
 }
 
 /* ── Render ── */
+function renderQueue() {
+  const nx = dayById(nextDay());
+  const last = log.length ? log[log.length - 1] : null;
+  const lastDay = last ? dayById(last.d) : null;
+  document.getElementById('queue').innerHTML = `
+    <div class="queue-left" onclick="switchDay('${nx.id}')">
+      <div class="queue-label">Следующая по очереди</div>
+      <div class="queue-next" style="color:${nx.accent}">${nx.title}</div>
+    </div>
+    <div class="queue-right">
+      ${last ? `Последняя: ${lastDay.title}<br>${agoText(last.t)}<br>
+                <span class="queue-undo" onclick="undoLast()">отменить последнюю</span>`
+             : 'Пока нет<br>отметок'}
+    </div>`;
+}
+
 function renderTabs() {
-  const day = DAYS.find(d => d.id === activeDay);
-  document.getElementById('tabs').innerHTML = DAYS.map(d => `
-    <button class="tab${d.id === activeDay ? ' active' : ''}"
-            style="${d.id === activeDay ? `--accent:${d.accent};color:${d.accent};border-bottom-color:${d.accent}` : ''}"
+  const nx = nextDay();
+  document.getElementById('tabs').innerHTML = DAYS.map(d => {
+    const on = d.id === activeDay;
+    return `
+    <button class="tab"
+            style="${on ? `color:${d.accent};border-bottom-color:${d.accent}` : ''}"
             onclick="switchDay('${d.id}')">
       ${d.label}
       <span class="tab-sub">${d.title}</span>
-    </button>`).join('');
+      ${d.id === nx ? `<span class="tab-dot" style="background:${d.accent}"></span>` : ''}
+    </button>`;
+  }).join('');
 }
 
 function renderContent() {
-  const day = DAYS.find(d => d.id === activeDay);
+  const day = dayById(activeDay);
   const cards = day.exercises.map(ex => {
     const w = getW(ex.id, ex.dw);
     const isEdit = editingId === ex.id;
@@ -332,12 +528,11 @@ function renderContent() {
            <input class="weight-input" id="wi_${ex.id}"
                   style="border-color:${day.accent}"
                   value="${escHtml(w.cur)}"
-                  inputmode="decimal"
-                  onkeydown="onKey(event,'${ex.id}','${escHtml(ex.dw)}')"
-                  onblur="onBlur('${ex.id}','${escHtml(ex.dw)}')">
+                  onkeydown="onKey(event,'${ex.id}')"
+                  onblur="onBlur('${ex.id}')">
            <button class="weight-ok"
                    style="background:${day.accent}"
-                   onmousedown="event.preventDefault();confirmEdit('${ex.id}','${escHtml(ex.dw)}')">✓</button>
+                   onmousedown="event.preventDefault();confirmEdit('${ex.id}')">✓</button>
          </div>`
       : `<div class="ex-weight-row">
            <div class="weight-pill" onclick="startEdit('${ex.id}')">
@@ -349,28 +544,51 @@ function renderContent() {
          </div>`;
 
     return `
-      <div class="ex-card${ex.changed ? ' changed' : ''}"
-           style="border-left-color:${ex.changed ? day.accent : '#222'}">
+      <div class="ex-card" style="border-left-color:${ex.changed ? day.accent : '#222'}">
         <div class="ex-top">
-          <div class="ex-name">${escHtml(ex.name)}</div>
-          <div class="ex-sets">${ex.sets} × ${ex.reps}</div>
+          <div class="ex-name">${escHtml(ex.name)}${ex.optional ? '<span class="ex-opt">по желанию</span>' : ''}</div>
+          <div class="ex-sets">${ex.sets} × ${escHtml(ex.reps)}</div>
         </div>
         ${weightHTML}
-        ${ex.note ? `<div class="ex-note" style="color:${day.accent}">${ex.note}</div>` : ''}
+        ${ex.note ? `<div class="ex-note" style="color:${day.accent}">${escHtml(ex.note)}</div>` : ''}
+        ${ex.alt ? `<div class="ex-alt">${escHtml(ex.alt)}</div>` : ''}
       </div>`;
   }).join('');
 
+  const idx = doneToday(day.id);
+  const isDone = idx !== -1;
+  const btn = `
+    <button class="done-btn${isDone ? ' done' : ''}"
+            style="border-color:${day.accent};${isDone ? `background:${day.accent}` : `color:${day.accent}`}"
+            onclick="toggleDone('${day.id}')">
+      ${isDone ? '✓ Выполнено сегодня' : 'Отметить выполненной'}
+    </button>
+    <div class="done-hint">${isDone ? 'нажми ещё раз, чтобы отменить'
+      : (day.id === 'hotel' ? 'очередь Push / Pull / Legs не сдвинется' : 'следующей в очереди станет ' + dayById(MAIN[(MAIN.indexOf(day.id) + 1) % 3]).title)}</div>`;
+
   document.getElementById('content').innerHTML = `
-    <div class="day-subtitle" style="color:${day.accent}">${day.subtitle}</div>
+    <div class="day-subtitle" style="color:${day.accent}">${escHtml(day.subtitle)}</div>
+    ${day.intro ? `<div class="intro">${escHtml(day.intro)}</div>` : ''}
     <div class="ex-list">${cards}</div>
+    ${day.footer ? `<div class="intro" style="margin-top:8px;margin-bottom:0">${escHtml(day.footer)}</div>` : ''}
+    ${btn}
     <div class="legend">
       <div class="legend-title">Легенда</div>
       <p>↑ порядок изменён &nbsp;·&nbsp; ↺ упражнение заменено<br>
-         → рекомендация &nbsp;·&nbsp; <span class="green">↑ green</span> = вес увеличен с прошлой сессии</p>
+         → рекомендация &nbsp;·&nbsp; <span class="green">↑</span> зелёная стрелка: вес вырос с прошлого раза<br>
+         Точка на вкладке: следующая тренировка в очереди</p>
+    </div>
+    <div class="backup">
+      <div class="legend-title" style="margin-bottom:0">Резервная копия</div>
+      <div class="backup-row">
+        <button class="backup-btn" onclick="exportData()">Скопировать данные</button>
+        <button class="backup-btn" onclick="importData()">Восстановить</button>
+      </div>
+      <div class="backup-note">Веса и отметки хранятся только в браузере этого устройства и этого адреса. Перед переездом на другой адрес или телефон скопируй данные, а на новом месте нажми «Восстановить» и вставь их.</div>
     </div>`;
 }
 
-function render() { renderTabs(); renderContent(); }
+function render() { renderQueue(); renderTabs(); renderContent(); }
 
 /* ── Actions ── */
 function switchDay(id) {
@@ -380,40 +598,90 @@ function switchDay(id) {
   render();
 }
 
+function toggleDone(dayId) {
+  const idx = doneToday(dayId);
+  if (idx !== -1) log.splice(idx, 1);
+  else log.push({ d: dayId, t: Date.now() });
+  saveJSON(LOG_KEY, log);
+  render();
+}
+
+function undoLast() {
+  if (!log.length) return;
+  log.pop();
+  saveJSON(LOG_KEY, log);
+  render();
+}
+
 function startEdit(id) {
   editingId = id;
   render();
   setTimeout(() => {
-    const inp = document.getElementById(`wi_${id}`);
+    const inp = document.getElementById('wi_' + id);
     if (inp) { inp.focus(); inp.select(); }
   }, 40);
 }
 
-function confirmEdit(id, dw) {
-  const inp = document.getElementById(`wi_${id}`);
-  if (inp) setW(id, inp.value, dw);
+function findDw(id) {
+  for (const d of DAYS) for (const e of d.exercises) if (e.id === id) return e.dw;
+  return '';
+}
+
+function confirmEdit(id) {
+  const inp = document.getElementById('wi_' + id);
+  if (inp) setW(id, inp.value, findDw(id));
   editingId = null;
   render();
 }
 
-function onBlur(id, dw) {
-  // slight delay so mousedown confirm can fire first
-  setTimeout(() => {
-    if (editingId === id) confirmEdit(id, dw);
-  }, 80);
+function onBlur(id) {
+  setTimeout(() => { if (editingId === id) confirmEdit(id); }, 80);
 }
 
-function onKey(e, id, dw) {
-  if (e.key === 'Enter') { e.preventDefault(); confirmEdit(id, dw); }
+function onKey(e, id) {
+  if (e.key === 'Enter') { e.preventDefault(); confirmEdit(id); }
   if (e.key === 'Escape') { editingId = null; render(); }
+}
+
+/* ── Backup ── */
+function exportData() {
+  const data = JSON.stringify({ v: 1, w: store, log: log });
+  const fallback = () => { window.prompt('Скопируй этот текст целиком:', data); };
+  try {
+    navigator.clipboard.writeText(data).then(
+      () => alert('Данные скопированы. Вставь их куда-нибудь, например в Заметки.'),
+      fallback
+    );
+  } catch (e) { fallback(); }
+}
+
+function importData() {
+  const s = window.prompt('Вставь скопированные данные:');
+  if (!s) return;
+  try {
+    const d = JSON.parse(s);
+    if (!d || typeof d.w !== 'object' || d.w === null) throw new Error('bad');
+    store = d.w;
+    log = Array.isArray(d.log) ? d.log : [];
+    saveJSON(KEY, store);
+    saveJSON(LOG_KEY, log);
+    editingId = null;
+    activeDay = nextDay();
+    render();
+    alert('Готово, данные восстановлены.');
+  } catch (e) {
+    alert('Не получилось прочитать данные. Проверь, что вставлен весь текст.');
+  }
 }
 
 function escHtml(s) {
   return String(s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+/* ── Start on the next workout in the queue ── */
+activeDay = nextDay();
 render();
 </script>
 </body>
