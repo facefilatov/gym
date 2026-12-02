@@ -367,11 +367,10 @@ const DAYS = [
     exercises: [
       { id: 'p1', name: 'Incline Dumbbell Press',      sets: '4', reps: '6–10',  dw: '35→40 lb' },
       { id: 'p2', name: 'Shoulder Press',              sets: '3', reps: '8–10',  dw: '67.5', changed: true, note: '↑ поднято выше: дельты до жимов на грудь' },
-      { id: 'p3', name: 'Lateral Raises',              sets: '3', reps: '15–20', dw: '77.5 cable / 30 DB', changed: true, note: '↑ сразу после жима, пока дельты свежие' },
+      { id: 'p3', name: 'Lateral Raises',              sets: '4', reps: '15–20', dw: '77.5 cable / 30 DB', changed: true, note: '↑ сразу после жима, пока дельты свежие. Было 3 подхода, стало 4' },
       { id: 'p4', name: 'Seated Machine Chest Press',  sets: '3', reps: '10–12', dw: '120' },
-      { id: 'p5', name: 'Pec Deck',                    sets: '3', reps: '12–15', dw: '127.5' },
-      { id: 'p6', name: 'Rope Tricep Pushdowns',       sets: '3', reps: '12–15', dw: '35' },
-      { id: 'p7', name: 'Overhead Tricep Extensions',  sets: '2', reps: '12–15', dw: '22.5' },
+      { id: 'p5b', name: 'Low-to-High Cable Fly',       sets: '3', reps: '12–15', dw: '–', changed: true, note: '↺ вместо pec deck: нагрузка на верх груди' },
+      { id: 'p6', name: 'Rope Tricep Pushdowns',       sets: '3', reps: '12–15', dw: '35', changed: true, note: '↓ трицепс: было 5 подходов, теперь 3 (руки и так растут)' },
     ]
   },
   {
@@ -380,11 +379,11 @@ const DAYS = [
     accent: '#34d399',
     exercises: [
       { id: 'u1', name: 'Weighted Pull-ups / Lat Pulldown', sets: '4', reps: '8–10',  dw: 'BW+ / 130 lb' },
+      { id: 'u7', name: 'Neutral-Grip Pulldown / Straight-Arm Pulldown', sets: '3', reps: '10–12', dw: '–', changed: true, note: '＋ второе упражнение на широчайшие для V-taper' },
       { id: 'u2', name: 'Seated Row / Cable Row',           sets: '3', reps: '10–12', dw: '140 / 45' },
       { id: 'u3', name: 'Face Pulls',                       sets: '3', reps: '15–20', dw: 'light', changed: true, note: '↺ вместо шрагов: задние дельты и здоровье плеч' },
-      { id: 'u4', name: 'Rear Delt / Bent-Over DB Rows',    sets: '3', reps: '10–12', dw: '82.5 / 40 DB' },
-      { id: 'u5', name: 'Incline Dumbbell Curls',           sets: '3', reps: '10–12', dw: '67.5' },
-      { id: 'u6', name: 'Cable Hammer Curls',               sets: '2', reps: '12–15', dw: '45' },
+      { id: 'u4', name: 'Rear Delt / Bent-Over DB Rows',    sets: '3', reps: '10–12', dw: '82.5 / 40 DB', note: '→ следи, чтобы это была именно разводка на заднюю дельту' },
+      { id: 'u5', name: 'Incline Dumbbell Curls',           sets: '3', reps: '10–12', dw: '67.5', changed: true, note: '↓ бицепс: было 5 подходов, теперь 3' },
     ]
   },
   {
@@ -396,9 +395,9 @@ const DAYS = [
       { id: 'l2', name: 'Leg Press',               sets: '3', reps: '10–12',  dw: '45×4 + 35/side' },
       { id: 'l3', name: 'Glute Machine',           sets: '3', reps: '10–12',  dw: '45 + 25' },
       { id: 'l4', name: 'Leg Curl Machine',        sets: '3', reps: '12–15',  dw: '135' },
-      { id: 'l5', name: 'Standing Calf Raises',    sets: '3', reps: '15–20',  dw: '100' },
+      { id: 'l5', name: 'Standing Calf Raises',     sets: '4', reps: '15–20',  dw: '100', changed: true, note: '↑ было 3 подхода, стало 4 (сидячего тренажёра нет)' },
       { id: 'l6', name: 'Weighted Cable Crunches', sets: '3', reps: '15',     dw: '135' },
-      { id: 'l7', name: 'Side Plank Holds',        sets: '3', reps: '40 sec', dw: '–', note: '→ по возможности заменить на ab wheel' },
+      { id: 'l7b', name: 'Hanging Leg Raises',      sets: '3', reps: '8–12',   dw: 'BW', changed: true, note: '↺ вместо боковой планки' },
     ]
   },
   {
